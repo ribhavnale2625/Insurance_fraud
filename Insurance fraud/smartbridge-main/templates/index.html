@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Auto Insurance Claims Fraud Detection powered by Machine Learning." />
+    <title>Auto Insurance Claims | Smart Bridge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}" />
+</head>
+
+<body>
+
+    <!-- NAV -->
+    <nav class="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">AUTO INSURANCE CLAIMS<span class="brand-dot">.</span></a>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="/#home" class="nav-link active">Home</a></li>
+                <li><a href="/#about" class="nav-link">About</a></li>
+                <li><a href="/#contact" class="nav-link">Contact</a></li>
+            </ul>
+            <a href="/predict" class="nav-cta">Predict</a>
+            <button class="nav-hamburger" id="hamburger" aria-label="menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-bg"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Insurance <span class="hero-accent">Claims.</span></h1>
+            <p class="hero-subtitle">
+                Insurance Fraud Detection can be prevented by analyzing the previous Fraud Data and detecting same
+                trends.
+            </p>
+            <div class="hero-actions">
+                <a href="/predict" class="btn btn-primary">Predict Now</a>
+                <a href="#about" class="btn btn-outline">Learn More</a>
+            </div>
+        </div>
+        <div class="hero-icon">
+            <svg viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="60,8 112,100 8,100" stroke="#d4a017" stroke-width="5" fill="rgba(212,160,23,0.06)"
+                    stroke-linejoin="round" />
+                <line x1="60" y1="40" x2="60" y2="68" stroke="#d4a017" stroke-width="7" stroke-linecap="round" />
+                <circle cx="60" cy="84" r="4.5" fill="#d4a017" />
+            </svg>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="about-grid">
+
+                <!-- Visual -->
+                <div class="about-image">
+                    <div class="about-corner-icon ci-1">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <rect x="2" y="3" width="20" height="14" rx="2" />
+                            <line x1="8" y1="21" x2="16" y2="21" />
+                            <line x1="12" y1="17" x2="12" y2="21" />
+                        </svg>
+                    </div>
+                    <div class="about-corner-icon ci-2">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <path d="M3 3v18h18" />
+                            <path d="m7 16 4-4 4 4 6-6" />
+                        </svg>
+                    </div>
+                    <div class="about-corner-icon ci-3">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                            <circle cx="12" cy="12" r="9" />
+                            <path d="M12 8v4l2 2" />
+                        </svg>
+                    </div>
+                    <div class="about-fraud-text">FRAUD</div>
+                </div>
+
+                <!-- Steps -->
+                <div>
+                    <div class="about-steps-header">
+                        <div class="section-eyebrow">Our Process</div>
+                        <h2 class="section-title">How It <span class="accent">Works</span></h2>
+                    </div>
+                    <div class="steps">
+                        <div class="step">
+                            <div class="step-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                                    <polyline points="14 2 14 8 20 8" />
+                                    <line x1="16" y1="13" x2="8" y2="13" />
+                                    <line x1="16" y1="17" x2="8" y2="17" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Data Collection and Preprocessing</h3>
+                                <p>The first step involves collecting Insurance data and preprocessing it to handle
+                                    missing values, Handling Categorical data and outliers, and inconsistencies.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <polygon points="12 2 2 7 12 12 22 7 12 2" />
+                                    <polyline points="2 17 12 22 22 17" />
+                                    <polyline points="2 12 12 17 22 12" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Feature Engineering and Model Selection</h3>
+                                <p>The second step involves selecting relevant features and transforming them into a
+                                    format suitable for building a machine learning model, as well as selecting an
+                                    appropriate algorithm such as KNN, Naive Balyse, Decision Trees, Random Forest, or
+                                    SVM.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M3 3v18h18" />
+                                    <path d="m7 16 4-4 4 4 6-6" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Model Training and Evaluation</h3>
+                                <p>The third step involves training the selected model using the preprocessed data and
+                                    evaluating its performance using metrics such as accuracy, precision, recall, and
+                                    F1-score.</p>
+                            </div>
+                        </div>
+                        <div class="step">
+                            <div class="step-icon-wrap">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                                </svg>
+                            </div>
+                            <div>
+                                <h3>Model Deployment</h3>
+                                <p>The final step involves deploying the model in a real-world scenario to classify
+                                    Fraud claims in real-time, so that No Frauds can be happened in Insurance Claims.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="contact" id="contact">
+        <div class="container">
+            <div class="contact-header">
+                <div class="section-eyebrow">Get In Touch</div>
+                <h2 class="section-title">Contact <span class="accent">Us</span></h2>
+            </div>
+            <div class="contact-cards">
+                <div class="contact-card">
+                    <div class="cc-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
+                            <polyline points="22,6 12,13 2,6" />
+                        </svg>
+                    </div>
+                    smartbridge@project.com
+                </div>
+                <div class="contact-card">
+                    <div class="cc-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+                            <circle cx="12" cy="10" r="3" />
+                        </svg>
+                    </div>
+                    Smart Bridge, India
+                </div>
+                <div class="contact-card">
+                    <div class="cc-icon">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                            <path
+                                d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 8.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16l-.08.92z" />
+                        </svg>
+                    </div>
+                    +91 98765 43210
+                </div>
+            </div>
+            <div class="contact-cta">
+                <a href="/predict" class="btn btn-primary">Try Fraud Detection</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-inner">
+            <span class="nav-brand">AUTO INSURANCE CLAIMS<span class="brand-dot">.</span></span>
+            <span class="footer-copy">© 2025 Smart Bridge. All rights reserved.</span>
+            <div class="footer-links">
+                <a href="/">Home</a>
+                <a href="#about">About</a>
+                <a href="/predict">Predict</a>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Top">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <path d="m18 15-6-6-6 6" />
+        </svg>
+    </button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+</body>
+
+</html>

@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Predict | Auto Insurance Claims</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+
+<body class="predict-page">
+
+    <!-- ============================================================
+       NAVBAR
+       ============================================================ -->
+    <header class="navbar">
+        <div class="nav-inner">
+            <a href="/" class="nav-brand">
+                AUTO INSURANCE <span class="brand-dot">CLAIMS.</span>
+            </a>
+            <nav class="nav-menu">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/about" class="nav-link">About</a>
+                <a href="/#contact" class="nav-link">Contact</a>
+            </nav>
+            <a href="/predict" class="nav-cta active-cta">Predict</a>
+        </div>
+    </header>
+
+    <!-- ============================================================
+       PREDICT HEADER
+       ============================================================ -->
+    <div class="predict-header">
+        <div class="container-narrow">
+            <h1 class="predict-title">Insurance Fraud <span class="accent">Detection</span></h1>
+            <p class="predict-sub">Enter the claim details below. Our Gradient Boosting model will analyze the features
+                to determine the outcome.</p>
+        </div>
+    </div>
+
+    <!-- ============================================================
+       RESULT BANNER
+       ============================================================ -->
+    {% if result %}
+    <div class="result-wrap">
+        <div class="result-banner {% if is_fraud %}result-fraud{% else %}result-legal{% endif %}"
+            id="prediction-result">
+            <div class="result-icon">
+                {% if is_fraud %}
+                <i class="fas fa-exclamation-triangle"></i>
+                {% else %}
+                <i class="fas fa-check-circle"></i>
+                {% endif %}
+            </div>
+            <div class="result-details">
+                <p class="result-label">THE INSURANCE FRAUD DETECTION STATUS:</p>
+                <h2 class="result-value">{{ result }}</h2>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ============================================================
+       PREDICT FORM
+       ============================================================ -->
+    <div class="predict-main">
+        <form action="/predict" method="POST" class="p-form">
+
+            <!-- SECTION 01: POLICY DETAILS -->
+            <div class="pf-section">
+                <div class="pfs-header">
+                    <span class="pfs-num">01</span>
+                    <h3 class="pfs-title">Policy Information</h3>
+                    <p class="pfs-desc">General policy and tenure details</p>
+                </div>
+                <div class="pf-grid-4">
+                    <div class="pf-group">
+                        <label for="months_as_customer">Months as Customer</label>
+                        <input type="number" id="months_as_customer" name="months_as_customer" placeholder="1-500"
+                            min="1" max="500" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="policy_state">Policy State</label>
+                        <select id="policy_state" name="policy_state" required>
+                            <option value="OH">OH</option>
+                            <option value="IN">IN</option>
+                            <option value="IL">IL</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="policy_csl">Policy CSL</label>
+                        <select id="policy_csl" name="policy_csl" required>
+                            <option value="100/300">100/300</option>
+                            <option value="250/500">250/500</option>
+                            <option value="500/1000">500/1000</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="policy_deductable">Policy Deductable</label>
+                        <input type="number" id="policy_deductable" name="policy_deductable" placeholder="500-2000"
+                            min="500" max="2000" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="policy_annual_premium">Annual Premium ($)</label>
+                        <input type="number" step="0.01" id="policy_annual_premium" name="policy_annual_premium"
+                            placeholder="300-2000" min="300" max="2000" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="policy_bind_date">Policy Bind Date</label>
+                        <input type="date" id="policy_bind_date" name="policy_bind_date" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="umbrella_limit">Umbrella Limit</label>
+                        <input type="number" id="umbrella_limit" name="umbrella_limit" placeholder="0-10,000,000"
+                            min="0" max="10000000" required />
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 02: INSURED PERSON DETAILS -->
+            <div class="pf-section">
+                <div class="pfs-header">
+                    <span class="pfs-num">02</span>
+                    <h3 class="pfs-title">Insured Person</h3>
+                    <p class="pfs-desc">Personal profile and demographics</p>
+                </div>
+                <div class="pf-grid-4">
+                    <div class="pf-group">
+                        <label for="age">Age</label>
+                        <input type="number" id="age" name="age" placeholder="18-100" min="18" max="100" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="insured_zip">Insured Zip Code</label>
+                        <input type="number" id="insured_zip" name="insured_zip" placeholder="e.g. 466132" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="insured_sex">Sex</label>
+                        <select id="insured_sex" name="insured_sex" required>
+                            <option value="MALE">Male</option>
+                            <option value="FEMALE">Female</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="education">Education Level</label>
+                        <select id="education" name="education" required>
+                            <option value="MD">MD</option>
+                            <option value="PhD">PhD</option>
+                            <option value="Associate">Associate</option>
+                            <option value="Masters">Masters</option>
+                            <option value="High School">High School</option>
+                            <option value="College">College</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="occupation">Occupation</label>
+                        <select id="occupation" name="occupation" required>
+                            <option value="craft-repair">Craft Repair</option>
+                            <option value="machine-op-inspct">Machine Op</option>
+                            <option value="sales">Sales</option>
+                            <option value="armed-forces">Armed Forces</option>
+                            <option value="tech-support">Tech Support</option>
+                            <option value="prof-specialty">Prof Specialty</option>
+                            <option value="other-service">Other Service</option>
+                            <option value="adm-clerical">Adm Clerical</option>
+                            <option value="handlers-cleaners">Handlers Cleaners</option>
+                            <option value="protective-serv">Protective Serv</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="hobbies">Hobbies</label>
+                        <select id="hobbies" name="hobbies" required>
+                            <option value="reading">Reading</option>
+                            <option value="exercise">Exercise</option>
+                            <option value="sleeping">Sleeping</option>
+                            <option value="video-games">Video Games</option>
+                            <option value="paintball">Paintball</option>
+                            <option value="chess">Chess</option>
+                            <option value="hiking">Hiking</option>
+                            <option value="golf">Golf</option>
+                            <option value="board-games">Board Games</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="relationship">Relationship</label>
+                        <select id="relationship" name="relationship" required>
+                            <option value="husband">Husband</option>
+                            <option value="wife">Wife</option>
+                            <option value="own-child">Own Child</option>
+                            <option value="unmarried">Unmarried</option>
+                            <option value="other-relative">Other Relative</option>
+                            <option value="not-in-family">Not in Family</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="capital_gains">Capital Gains</label>
+                        <input type="number" id="capital_gains" name="capital_gains" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="capital_loss">Capital Loss</label>
+                        <input type="number" id="capital_loss" name="capital_loss" required />
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 03: INCIDENT DETAILS -->
+            <div class="pf-section">
+                <div class="pfs-header">
+                    <span class="pfs-num">03</span>
+                    <h3 class="pfs-title">Incident Details</h3>
+                    <p class="pfs-desc">Circumstances of the occurrence</p>
+                </div>
+                <div class="pf-grid-4">
+                    <div class="pf-group">
+                        <label for="incident_date">Incident Date</label>
+                        <input type="date" id="incident_date" name="incident_date" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="incident_type">Incident Type</label>
+                        <select id="incident_type" name="incident_type" required>
+                            <option value="Single Vehicle Collision">Single Vehicle</option>
+                            <option value="Multi-vehicle Collision">Multi Vehicle</option>
+                            <option value="Parked Car">Parked Car</option>
+                            <option value="Vehicle Theft">Vehicle Theft</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="collision_type">Collision Type</label>
+                        <select id="collision_type" name="collision_type" required>
+                            <option value="Front Collision">Front</option>
+                            <option value="Side Collision">Side</option>
+                            <option value="Rear Collision">Rear</option>
+                            <option value="?">Unknown</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="incident_severity">Severity</label>
+                        <select id="incident_severity" name="incident_severity" required>
+                            <option value="Minor Damage">Minor Damage</option>
+                            <option value="Major Damage">Major Damage</option>
+                            <option value="Total Loss">Total Loss</option>
+                            <option value="Trivial Damage">Trivial Damage</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="authorities">Authorities Contacted</label>
+                        <select id="authorities" name="authorities" required>
+                            <option value="Police">Police</option>
+                            <option value="Fire">Fire</option>
+                            <option value="Ambulance">Ambulance</option>
+                            <option value="Other">Other</option>
+                            <option value="None">None</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="incident_state">Incident State</label>
+                        <select id="incident_state" name="incident_state" required>
+                            <option value="OH">OH</option>
+                            <option value="NY">NY</option>
+                            <option value="SC">SC</option>
+                            <option value="WV">WV</option>
+                            <option value="NC">NC</option>
+                            <option value="VA">VA</option>
+                            <option value="PA">PA</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="incident_city">Incident City</label>
+                        <select id="incident_city" name="incident_city" required>
+                            <option value="Columbus">Columbus</option>
+                            <option value="Springfield">Springfield</option>
+                            <option value="Hillsborough">Hillsborough</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="incident_hour">Incident Hour (0-23)</label>
+                        <input type="number" id="incident_hour" name="incident_hour" min="0" max="23" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="num_vehicles">Vehicles Involved</label>
+                        <input type="number" id="num_vehicles" name="num_vehicles" min="1" max="5" required />
+                    </div>
+                    <div class="pf-group" style="grid-column: span 1;">
+                        <label for="property_damage">Property Damage</label>
+                        <select id="property_damage" name="property_damage" required>
+                            <option value="YES">Yes</option>
+                            <option value="NO">No</option>
+                            <option value="?">?</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="bodily_injuries">Bodily Injuries</label>
+                        <input type="number" id="bodily_injuries" name="bodily_injuries" min="0" max="2" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="witnesses">Witnesses</label>
+                        <input type="number" id="witnesses" name="witnesses" min="0" max="5" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="police_report">Police Report</label>
+                        <select id="police_report" name="police_report" required>
+                            <option value="YES">Yes</option>
+                            <option value="NO">No</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 04: CLAIM AMOUNTS -->
+            <div class="pf-section">
+                <div class="pfs-header">
+                    <span class="pfs-num">04</span>
+                    <h3 class="pfs-title">Claim Amounts</h3>
+                    <p class="pfs-desc">Financial details of the claim</p>
+                </div>
+                <div class="pf-grid-4">
+                    <div class="pf-group">
+                        <label for="total_amount">Total Claim Amount ($)</label>
+                        <input type="number" step="0.01" id="total_amount" name="total_amount" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="injury_claim">Injury Claim ($)</label>
+                        <input type="number" step="0.01" id="injury_claim" name="injury_claim" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="property_claim">Property Claim ($)</label>
+                        <input type="number" step="0.01" id="property_claim" name="property_claim" required />
+                    </div>
+                    <div class="pf-group">
+                        <label for="vehicle_claim">Vehicle Claim ($)</label>
+                        <input type="number" step="0.01" id="vehicle_claim" name="vehicle_claim" required />
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 05: VEHICLE INFORMATION -->
+            <div class="pf-section">
+                <div class="pfs-header">
+                    <span class="pfs-num">05</span>
+                    <h3 class="pfs-title">Vehicle Information</h3>
+                    <p class="pfs-desc">Automobile specifications</p>
+                </div>
+                <div class="pf-grid-4">
+                    <div class="pf-group">
+                        <label for="auto_make">Auto Make</label>
+                        <select id="auto_make" name="auto_make" required>
+                            <option value="Saab">Saab</option>
+                            <option value="Mercedes">Mercedes</option>
+                            <option value="Dodge">Dodge</option>
+                            <option value="Chevrolet">Chevrolet</option>
+                            <option value="Accura">Accura</option>
+                            <option value="Nissan">Nissan</option>
+                            <option value="Audi">Audi</option>
+                            <option value="Toyota">Toyota</option>
+                            <option value="Ford">Ford</option>
+                            <option value="Honda">Honda</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="auto_model">Auto Model</label>
+                        <select id="auto_model" name="auto_model" required>
+                            <option value="92x">92x</option>
+                            <option value="E400">E400</option>
+                            <option value="RAM">RAM</option>
+                            <option value="Tahoe">Tahoe</option>
+                            <option value="A5">A5</option>
+                            <option value="Camry">Camry</option>
+                            <option value="F150">F150</option>
+                            <option value="Civic">Civic</option>
+                        </select>
+                    </div>
+                    <div class="pf-group">
+                        <label for="auto_year">Auto Year</label>
+                        <input type="number" id="auto_year" name="auto_year" placeholder="1990-2026" min="1990"
+                            max="2026" required />
+                    </div>
+                </div>
+            </div>
+
+            <div class="pf-submit">
+                <button type="submit" class="btn btn-primary" id="submit-btn"
+                    style="width: auto; padding: 14px 44px; font-weight: 700;">
+                    Predict Now
+                </button>
+                <p style="font-size: 13px; color: var(--gray); margin-top: 12px;">Result will appear above after
+                    submission</p>
+            </div>
+        </form>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-inner">
+            <p class="footer-copy">&copy; 2026 ClaimGuard AI. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="/">Privacy Policy</a>
+                <a href="/">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <button id="scroll-top" class="scroll-top"><i class="fas fa-arrow-up"></i></button>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        // Scroll to result if present
+        window.addEventListener('load', function () {
+            const result = document.getElementById('prediction-result');
+            if (result) {
+                result.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+        });
+
+        // Mobile menu toggle if needed
+        document.addEventListener('DOMContentLoaded', () => {
+            const scrollBtn = document.getElementById('scroll-top');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 300) scrollBtn.classList.add('visible');
+                else scrollBtn.classList.remove('visible');
+            });
+            scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+        });
+    </script>
+</body>
+
+</html>
